@@ -11,5 +11,8 @@ dependencies = [
     "ecologits @ git+https://github.com/mlco2/ecologits.git@5d40d5316cb3b8da0b5267d9786c4c04585d0929",
 ]
 
+[project.optional-dependencies]
+plot = ["matplotlib"]
+
 [tool.uv]
 package = false

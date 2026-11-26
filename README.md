@@ -35,6 +35,7 @@ config/model_mapping.json   OpenCode modelIDs → EcoLogits registry entries
 scripts/extract_usage.py    read-only extraction from the OpenCode DB
 scripts/compute_footprint.py  EcoLogits impact computation per request
 scripts/report.py           aggregation into a Markdown report + totals.json
+scripts/plot_timeline.py    cumulative timeline plot (tokens, cost, energy, GWP)
 scripts/snapshot.py         monthly personal snapshot for group sharing
 scripts/aggregate_group.py  merge member snapshots into a group report
 snapshots/                  shared monthly member snapshots (see snapshots/README.md)

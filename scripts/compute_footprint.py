@@ -76,14 +76,21 @@ def register_custom_models(mapping: dict) -> None:
     """Add models with a `custom_architecture` to the EcoLogits global registry.
 
     `llm_impacts()` reads the module-level repository of `ecologits.model_repository`,
-    so we import and mutate that exact instance.
+    so we import and mutate that exact instance. Alias keys (several opencode
+    modelIDs -> the same ecologits entry) register once: dedup on
+    (provider, name).
     """
     import ecologits.model_repository as mr
 
+    registered = set()
     for oc_model, entry in mapping.get("models", {}).items():
         arch = entry.get("custom_architecture")
         if not arch:
             continue
+        key = (entry["ecologits_provider"], entry["ecologits_name"])
+        if key in registered:
+            continue
+        registered.add(key)
         model = {
             "type": "model",
             "provider": entry["ecologits_provider"],

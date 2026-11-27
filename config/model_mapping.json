@@ -20,7 +20,6 @@
     "The electricity mix zone is set independently (see electricity_mix_zone)."
   ],
   "electricity_mix_zone": "FRA",
-
   "models": {
     "glm-5.1": {
       "ecologits_provider": "mistralai",
@@ -42,42 +41,63 @@
       "ecologits_provider": "mistralai",
       "ecologits_name": "glm-5.3-flash",
       "mapping": "estimated-arch",
-      "custom_architecture": { "type": "moe", "total": 106, "active": 12 },
+      "custom_architecture": {
+        "type": "moe",
+        "total": 106,
+        "active": 12
+      },
       "note": "Flash variant with no published architecture; assumed GLM-Air class (MoE 106B total / 12B active)"
     },
     "glm-4.7-flash": {
       "ecologits_provider": "mistralai",
       "ecologits_name": "glm-4.7-flash",
       "mapping": "estimated-arch",
-      "custom_architecture": { "type": "moe", "total": 106, "active": 12 },
+      "custom_architecture": {
+        "type": "moe",
+        "total": 106,
+        "active": 12
+      },
       "note": "Flash variant with no published architecture; assumed GLM-Air class (MoE 106B total / 12B active)"
     },
     "devstral-2512": {
       "ecologits_provider": "mistralai",
       "ecologits_name": "devstral-2512",
       "mapping": "estimated-arch",
-      "custom_architecture": { "type": "dense", "parameters": 24 },
+      "custom_architecture": {
+        "type": "dense",
+        "parameters": 24
+      },
       "note": "Devstral Medium class, dense 24B (served via cortecs)"
     },
     "devstral-small-2512": {
       "ecologits_provider": "mistralai",
       "ecologits_name": "devstral-small-2512",
       "mapping": "estimated-arch",
-      "custom_architecture": { "type": "dense", "parameters": 24 },
+      "custom_architecture": {
+        "type": "dense",
+        "parameters": 24
+      },
       "note": "Same 24B dense Devstral Medium class"
     },
     "qwen3-coder-30b": {
       "ecologits_provider": "mistralai",
       "ecologits_name": "qwen3-coder-30b",
       "mapping": "estimated-arch",
-      "custom_architecture": { "type": "moe", "total": 30.5, "active": 3.3 },
+      "custom_architecture": {
+        "type": "moe",
+        "total": 30.5,
+        "active": 3.3
+      },
       "note": "Qwen3-Coder-30B-A3B-Instruct (MoE 30.5B total / 3.3B active), served on the Albert API (French infrastructure)"
     },
     "mistral-small-3.2-24b": {
       "ecologits_provider": "mistralai",
       "ecologits_name": "mistral-small-3.2-24b",
       "mapping": "estimated-arch",
-      "custom_architecture": { "type": "dense", "parameters": 24 },
+      "custom_architecture": {
+        "type": "dense",
+        "parameters": 24
+      },
       "note": "Mistral-Small-3.2-24B-Instruct (dense 24B) as served on the Albert API; the EcoLogits 'mistral-small-2603' entry is a different (119B MoE) deployment"
     },
     "ministral-3-8b": {
@@ -127,6 +147,23 @@
       "ecologits_provider": "anthropic",
       "ecologits_name": "claude-fable-5",
       "mapping": "native"
+    },
+    "zai-glm-5-3": {
+      "ecologits_provider": "mistralai",
+      "ecologits_name": "zai-glm-5-3",
+      "mapping": "native",
+      "note": "alias of glm-5.3: the opencode db records the modelID with dashes (zai-glm-5-3); the same native zai-glm-5-3 entry"
+    },
+    "zai-glm-5-3-flash": {
+      "ecologits_provider": "mistralai",
+      "ecologits_name": "glm-5.3-flash",
+      "mapping": "estimated-arch",
+      "custom_architecture": {
+        "type": "moe",
+        "total": 106,
+        "active": 12
+      },
+      "note": "alias of glm-5.3-flash: the opencode db records the modelID with dashes"
     }
   }
 }
